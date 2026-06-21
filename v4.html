@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClcEasy - Ohne Taschenrechner? Easy mit ClcEasy!</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #0F172A;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Der charakteristische, weiche Mesh-Glow im Hintergrund der Website */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 15%, rgba(139, 92, 246, 0.07) 0%, rgba(45, 212, 191, 0.05) 30%, rgba(255, 255, 255, 0) 65%);
+        }
+        /* Exakter linearer Farbverlauf für das Wort "Easy" aus deinem Design */
+        .easy-gradient {
+            background: linear-gradient(to right, #A78BFA, #2DD4BF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Der tiefe, edle Indigo-Dunkelblau-Verlauf für die Elite-Schulkarte */
+        .elite-gradient {
+            background: linear-gradient(135deg, #0B0F19 0%, #1E1B4B 100%);
+        }
+        /* Card Hover-Effekt */
+        .card-shadow-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-shadow-transition:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen hero-glow flex flex-col">
+
+    <header class="w-full bg-white/70 backdrop-blur-md fixed top-0 left-0 z-50 border-b border-slate-50/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center transition-opacity hover:opacity-90">
+                <img src="https://kommodo.ai/i/1qjMZC2K8eLuholWCkR1" alt="ClcEasy Logo" class="h-9 object-contain">
+            </a>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
+                    <i class="fa-brands fa-instagram text-base text-pink-500"></i> Instagram
+                </a>
+                <button id="menu-btn" class="p-2.5 text-slate-800 hover:bg-slate-50 rounded-xl transition-colors focus:outline-none" aria-label="Menü öffnen">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-slate-950/95 z-40 flex flex-col items-center justify-center space-y-8 text-xl font-medium opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-sm">
+        <a href="#was-ist-es" class="text-white hover:text-teal-400 transition-colors">Was ist ClcEasy?</a>
+        <a href="#zielgruppe" class="text-white hover:text-teal-400 transition-colors">Für wen ist es?</a>
+        <a href="#features" class="text-white hover:text-teal-400 transition-colors">Features</a>
+        <a href="#pricing" class="text-white hover:text-purple-400 transition-colors">Pricing</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-white flex items-center gap-2 text-base pt-4 border-t border-white/10 w-32 justify-center">
+            <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+    </div>
+
+    <main class="flex-grow pt-20">
+        
+        <section id="was-ist-es" class="pt-16 pb-14 px-4 text-center max-w-5xl mx-auto">
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                Ohne Taschenrechner?<br class="hidden sm:inline"><span class="easy-gradient">Easy</span> mit ClcEasy!
+            </h1>
+            <p class="text-slate-500 text-base sm:text-lg max-w-3xl mx-auto mb-12 leading-relaxed font-normal">
+                Die erste Web-App, die hocheffiziente vedische Kopfrechenmethoden direkt mit dem deutschen Lehrplan verknüpft. Lerne Mathe blitzschnell, visuell und baue echtes Selbstvertrauen auf – komplett unabhängig vom Taschenrechner.
+            </p>
+
+            <div class="inline-block bg-[#F8FAFC] border border-slate-100 rounded-[32px] p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.01)] mb-4">
+                <div class="flex gap-3 sm:gap-4 justify-center">
+                    <div class="bg-white border border-slate-100/80 rounded-2xl w-20 h-24 sm:w-24 sm:h-28 flex flex-col items-center justify-center shadow-sm">
+                        <span id="days" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">00</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1.5">Tage</span>
+                    </div>
+                    <div class="bg-white border border-slate-100/80 rounded-2xl w-20 h-24 sm:w-24 sm:h-28 flex flex-col items-center justify-center shadow-sm">
+                        <span id="hours" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">00</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1.5">Stunden</span>
+                    </div>
+                    <div class="bg-white border border-slate-100/80 rounded-2xl w-20 h-24 sm:w-24 sm:h-28 flex flex-col items-center justify-center shadow-sm">
+                        <span id="minutes" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">00</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1.5">Minuten</span>
+                    </div>
+                    <div class="bg-white border border-slate-100/80 rounded-2xl w-20 h-24 sm:w-24 sm:h-28 flex flex-col items-center justify-center shadow-sm">
+                        <span id="seconds" class="text-3xl sm:text-4xl font-extrabold text-teal-500 tracking-tight">00</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1.5">Sekunden</span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-2">Bis zum offiziellen Launch am 01.08.2026</p>
+
+            <form class="mt-12 max-w-md mx-auto sm:flex gap-3 px-4" onsubmit="event.preventDefault(); showModal();">
+                <input type="email" placeholder="Deine E-Mail-Adresse" required class="w-full px-5 py-4 rounded-2xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 text-base mb-3 sm:mb-0 shadow-sm transition-all placeholder:text-slate-400" />
+                <button type="submit" class="w-full sm:w-auto whitespace-nowrap bg-[#00B4B4] hover:bg-[#009c9c] text-white font-semibold px-7 py-4 rounded-2xl shadow-md shadow-teal-100 transition-all cursor-pointer transform active:scale-[0.98]">
+                    Launch-Zugang sichern
+                </button>
+            </form>
+        </section>
+
+        <section id="zielgruppe" class="py-16 px-4 max-w-5xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-slate-900 mb-12 tracking-tight">Für wen wurde ClcEasy entwickelt?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-[#00B4B4] text-white p-8 rounded-[28px] shadow-[0_12px_35px_rgba(0,180,180,0.18)] flex flex-col items-start justify-between min-h-[200px] transition-transform hover:scale-[1.01] duration-300">
+                    <div class="w-11 h-11 bg-black/10 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold leading-tight mt-8">Schülerinnen und Schüler aus ganz Deutschland</h3>
+                </div>
+                <div class="bg-white border border-slate-100 shadow-[0_12px_40px_rgba(0,0,0,0.02)] p-8 rounded-[28px] flex flex-col items-start justify-between min-h-[200px] transition-transform hover:scale-[1.01] duration-300">
+                    <div class="w-11 h-11 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight mt-8">Schulen in Deutschland</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-16 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-purple-50 text-purple-600 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-xl mb-3">
+                    Einzigartige App-Features
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Das steckt in ClcEasy</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white border border-slate-100 rounded-[28px] p-7 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col justify-between relative overflow-hidden card-shadow-transition">
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-[#22C55E]"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#22C55E] text-white flex items-center justify-center text-xl shadow-md shadow-green-100">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div class="w-7 h-7 rounded-full bg-green-50 text-[#22C55E] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></div>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 leading-snug">Die Basis: Vedisches Kopfrechnen lernen</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">Schüler lernen hocheffiziente, vedische Kopfrechenmethoden – extrem schnell und visuell aufbereitet.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[28px] p-7 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col justify-between relative overflow-hidden card-shadow-transition">
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-[#3B82F6]"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#3B82F6] text-white flex items-center justify-center text-xl shadow-md shadow-blue-100">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div class="w-7 h-7 rounded-full bg-blue-50 text-[#3B82F6] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></div>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 leading-snug">Die Anwendung: Verknüpfung mit dem Schulstoff</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">Die gelernten Methoden werden exakt auf den deutschen Lehrplan (Klassen 5 bis 9) und aktuelle Themen (z. B. Prozentrechnung) angewendet. Dazu gibt es lebendige Alltagsaufgaben statt trockener Zahlenwüsten.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[28px] p-7 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col justify-between relative overflow-hidden card-shadow-transition">
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-[#EAB308]"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EAB308] text-white flex items-center justify-center text-xl shadow-md shadow-yellow-100">
+                                <i class="fa-solid fa-chart-simple"></i>
+                            </div>
+                            <div class="w-7 h-7 rounded-full bg-yellow-50 text-[#EAB308] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></div>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 leading-snug">Die Anpassung: Intelligentes Training</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">Während des Rechnens läuft im Hintergrund die Optimierung: Die Web-App analysiert die Geschwindigkeit und die Fehler des Nutzers, um das Schwierigkeitsniveau automatisch anzupassen.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[28px] p-7 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col justify-between relative overflow-hidden card-shadow-transition">
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-[#A855F7]"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#A855F7] text-white flex items-center justify-center text-xl shadow-md shadow-purple-100">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="w-7 h-7 rounded-full bg-purple-50 text-[#A855F7] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></div>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 leading-snug">Die Unterstützung: Hilfe bei Fehlern</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">Unser KI-Lerncoach „Balu“ liefert bei Fehlern nicht nur stumpf die Lösung, sondern erklärt den Rechenweg visuell und Schritt für Schritt. Er beantwortet auch inhaltliche Fragen, um echte Denkmuster zu fördern.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[28px] p-7 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col justify-between relative overflow-hidden card-shadow-transition">
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-[#EC4899]"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EC4899] text-white flex items-center justify-center text-xl shadow-md shadow-pink-100">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div class="w-7 h-7 rounded-full bg-pink-50 text-[#EC4899] flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></div>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 leading-snug">Die Motivation: Gamification & Community</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">Für den langfristigen Spaß sorgen Klassen-, Familien- oder Freundes-Duelle. Durch das Lösen von Aufgaben und Gewinnen von Duellen kämpfen die Nutzer um Highscores und sammeln wertvolle Coins.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-10 px-4 max-w-4xl mx-auto">
+            <div class="bg-[#F8FAFC] border border-slate-100 rounded-[32px] p-8 sm:p-10 shadow-sm relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 text-slate-100 text-9xl font-extrabold pointer-events-none select-none">
+                    “
+                </div>
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-teal-400 rounded-xl flex items-center justify-center text-white text-base font-bold mb-6 shadow-sm">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <p class="text-slate-700 text-lg font-medium leading-relaxed mb-4 relative z-10">
+                    „Als Schüler erleben wir dieses Problem jeden Tag hautnah im Unterricht. Wir haben aufgehört auf eine Lösung zu warten – und haben sie selbst gebaut. Unsere indischen Wurzeln, vedische Methoden, moderne Technologie. Das ist ClcEasy.“
+                </p>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">— Gründer-Team</span>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-20 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-teal-50 text-[#00B4B4] text-[11px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-xl mb-3">
+                    Tarife & Konditionen
+                </span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Einfaches, faires Pricing</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-start">
+                
+                <div class="bg-white border border-slate-100 rounded-[36px] p-8 sm:p-10 shadow-[0_15px_50px_rgba(0,0,0,0.015)] relative overflow-hidden transition-all duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.03)]">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#2DD4BF] to-[#00B4B4]"></div>
+                    
+                    <div class="mb-8">
+                        <span class="inline-flex items-center gap-1.5 bg-teal-50 text-[#00B4B4] text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-xl mb-4">
+                            <i class="fa-solid fa-bolt text-[9px]"></i> PREMIUM
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">Für Privatnutzer</h3>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#00B4B4] mt-3">nur 5 Euro / Monat</div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <div class="text-[10px] font-extrabold text-slate-400 tracking-widest uppercase mb-4">DEINE BENEFITS</div>
+                            <ul class="space-y-3.5">
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Zugang zu allen hocheffizienten Kopfrechenmethoden.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Üben auf Schulaufgaben nach Klassenstufe und Mathe-Thema.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Personalisiertes Lernen.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>KI-gestütztes Lernen.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Duelle und Challenges mit Freunden und Familie.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-50">
+                            <div class="text-[10px] font-extrabold text-slate-400 tracking-widest uppercase mb-4">DER NUTZEN FÜR KINDER</div>
+                            <ul class="space-y-3.5">
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Kinder sparen Zeit ohne Taschenrechner.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Weniger Fehler.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Entwickeln Zahlengefühl.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Glauben nicht blind an Taschenrechner, wenn man sich vertippt.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-600 text-sm">
+                                    <i class="fa-solid fa-check text-teal-500 mt-0.5 text-base"></i> 
+                                    <span>Mehr Selbstvertrauen.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showModal();" class="w-full mt-10 py-4 bg-[#00B4B4] hover:bg-[#009c9c] text-white font-semibold rounded-2xl shadow-md shadow-teal-50 transition-all cursor-pointer text-center text-sm transform active:scale-[0.99]">
+                        Jetzt privat starten
+                    </button>
+                </div>
+
+                <div class="elite-gradient text-white rounded-[36px] p-8 sm:p-10 shadow-2xl relative overflow-hidden transition-all duration-300 hover:shadow-[0_25px_60px_rgba(30,27,75,0.25)]">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+
+                    <div class="mb-8">
+                        <span class="inline-flex items-center gap-1.5 bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-xl mb-4">
+                            <i class="fa-solid fa-crown text-[9px]"></i> ELITE
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-1">Für Schulen & Klassen</h3>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-teal-400 mt-3">für 500–1500 Euro pro Jahr</div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <div class="text-[10px] font-extrabold text-purple-400 tracking-widest uppercase mb-4">DIE SCHUL-BENEFITS</div>
+                            <ul class="space-y-3.5">
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Günstig Kopfrechnen und Mathe üben als effektive Förderung.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Lücken von Schülern individuell schließen.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Gamifiziertes, digitales, personalisiertes und KI-gestütztes Lernen.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Klassenduelle für gemeinsamen Spielspaß.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Einfache Einbindung der Hausaufgaben.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Weniger organisatorischer Aufwand für Lehrer.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Lehrplankonform und einfach integrierbar in den Unterricht.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2 border-t border-indigo-950">
+                            <div class="text-[10px] font-extrabold text-purple-400 tracking-widest uppercase mb-4">DER NUTZEN FÜR SCHÜLER</div>
+                            <ul class="space-y-3.5">
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Schüler sparen Zeit ohne Taschenrechner.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Weniger Fehler.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Entwickeln Zahlengefühl.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Glauben nicht blind an Taschenrechner, wenn man sich vertippt.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300 text-sm">
+                                    <i class="fa-solid fa-check text-purple-400 mt-0.5 text-base"></i> 
+                                    <span>Mehr Selbstvertrauen.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showModal();" class="w-full mt-10 py-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-2xl shadow-lg shadow-purple-950/20 transition-all cursor-pointer text-center text-sm transform active:scale-[0.99]">
+                        Schule oder Klasse anmelden
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-12 px-4 max-w-5xl mx-auto mb-20">
+            <div class="bg-gradient-to-r from-teal-500 to-[#00B4B4] rounded-[36px] p-8 sm:p-14 text-center text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 max-w-2xl mx-auto leading-tight">
+                        Sichere dir jetzt deinen Platz auf der offiziellen Warteliste!
+                    </h2>
+                    <p class="text-teal-50 text-sm sm:text-base max-w-xl mx-auto mb-8 font-normal opacity-90">
+                        Die ersten 1.000 Anmeldungen erhalten 1 Monat komplett kostenlosen Premium-Zugang zum Launch.
+                    </p>
+                    <form class="max-w-md mx-auto sm:flex gap-3 mb-2" onsubmit="event.preventDefault(); showModal();">
+                        <input type="email" placeholder="Deine E-Mail-Adresse" required class="w-full px-5 py-4 rounded-2xl bg-white text-slate-900 focus:outline-none text-base mb-3 sm:mb-0 shadow-inner transition-all placeholder:text-slate-400" />
+                        <button type="submit" class="w-full sm:w-auto whitespace-nowrap bg-slate-950 hover:bg-slate-900 text-white font-semibold px-8 py-4 rounded-2xl transition-all shadow-md cursor-pointer">
+                            Eintragen
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-500 py-8 text-center text-xs border-t border-slate-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 ClcEasy. Alle Rechte vorbehalten.</p>
+            <div class="flex gap-6 text-slate-400">
+                <a href="#" class="hover:text-white transition-colors">Impressum</a>
+                <a href="#" class="hover:text-white transition-colors">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="success-modal" class="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm">
+        <div class="bg-white rounded-[32px] p-8 max-w-sm w-full text-center shadow-2xl border border-slate-50 transform scale-95 transition-transform duration-300" id="modal-box">
+            <div class="w-14 h-14 bg-teal-50 text-[#00B4B4] rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5 shadow-sm">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Erfolgreich eingetragen!</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">Vielen Dank! Du stehst offiziell auf der Warteliste und erhältst exklusive Launch-Vorteile.</p>
+            <button onclick="hideModal();" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-xl transition-all cursor-pointer">
+                Schließen
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Mobile Menu Logik ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('opacity-100');
+            if (isOpen) {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = '';
+            } else {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        // Schließen des Menüs bei Klick auf Links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // --- 2. Live Countdown-Timer Logik (Ziel: 1. August 2026) ---
+        const targetDate = new Date('August 1, 2026 00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- 3. Modal Feedback Logik ---
+        const modal = document.getElementById('success-modal');
+        const modalBox = document.getElementById('modal-box');
+
+        function showModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modalBox.classList.remove('scale-95');
+            modalBox.classList.add('scale-100');
+        }
+
+        function hideModal() {
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalBox.classList.remove('scale-100');
+            modalBox.classList.add('scale-95');
+        }
+    </script>
+</body>
+</html>
